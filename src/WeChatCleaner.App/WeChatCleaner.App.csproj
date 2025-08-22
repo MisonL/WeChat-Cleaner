@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    
+    <!-- 自包含部署设置 -->
+    <RuntimeIdentifiers>win-x64;osx-x64;linux-x64</RuntimeIdentifiers>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    
+    <!-- 应用程序信息 -->
+    <AssemblyTitle>微信聊天数据清理工具 CLI</AssemblyTitle>
+    <AssemblyDescription>微信聊天数据清理工具的命令行界面版本</AssemblyDescription>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <AssemblyFileVersion>1.0.0.0</AssemblyFileVersion>
+    <AssemblyInformationalVersion>1.0.0</AssemblyInformationalVersion>
+    <Product>微信聊天数据清理工具</Product>
+    <Company></Company>
+    <Authors></Authors>
+    <Copyright>Copyright © 2025</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WeChatCleaner.CliCore\WeChatCleaner.CliCore.csproj" />
+  </ItemGroup>
+
+  <!-- 为 Windows 创建一个应用程序清单文件，以启用 DPI 感知 -->
+  <ItemGroup>
+    <ApplicationManifest Include="app.manifest" />
+  </ItemGroup>
+
+</Project>

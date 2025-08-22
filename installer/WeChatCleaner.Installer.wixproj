@@ -1,0 +1,29 @@
+<Project Sdk="WixToolset.Sdk/4.0.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <RootNamespace>WeChatCleaner.Installer</RootNamespace>
+    <AssemblyName>WeChatCleaner.Installer</AssemblyName>
+    <Name>微信聊天数据清理工具</Name>
+    <Manufacturer>开发者</Manufacturer>
+    <Version>1.0.0</Version>
+    <UpgradeCode>465a9853-8f71-4eaa-8b1f-12a286710a9f</UpgradeCode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.WixUI" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../src/WeChatCleaner.App/bin/Release/net9.0/win-x64/publish/**/*">
+      <Link>AppFiles\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <WixLibrary Include="WixToolset.UI.WixUI.wixlib"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,183 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Visual Studio files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio 2015 cache/options directory
+.vs/
+
+# MSTest test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.nunit
+
+# Visual Studio 2017 files
+*.opendb
+
+# JetBrains Rider
+.idea/
+
+# CodeRush
+.cr/
+
+# WebStorm
+.js.map
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Dotnet Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# StyleCop
+StyleCopReport.xml
+
+# Files built by Visual Studio
+*.exe
+*.dll
+*.pdb
+*.cache
+*.lib
+*.log
+*.tmp
+*.bak
+*.out
+*.pid
+*.so
+*.dylib
+*.class
+
+# NuGet packages
+**/packages/*
+!**/packages.config
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity
+_TeamCity*
+
+# DotCover
+*.dotCover
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web browsers
+*.history
+*.history.*
+
+# ReSharper
+_ReSharper*/
+
+# JustCode
+.JustCode
+
+# Tabs Studio
+*.tss
+
+# StarUML
+*.usj
+
+# .NET Core
+*.deps.json
+*.runtimeconfig.json
+
+# Rider
+*.DotSettings
+
+# VS Code
+.vscode/
+
+# Output directories
+output/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Thumbnails
+.Thumbnails
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+
+# Backup files
+*.bak
+*.backup
+
+# Node.js
+node_modules/
+
+# Package Manager
+.packages/
+
+# ReSharper
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# JustCode
+.JustCode
+
+# OpenCover
+results.xml
+
+# DocFX
+_docs/
+
+# Azure Functions
+local.settings.json
+
+# BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+
+# ReportGenerator
+CoverageReport/
+
+# Coverlet
+coverage.*

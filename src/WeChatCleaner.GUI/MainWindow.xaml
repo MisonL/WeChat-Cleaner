@@ -1,0 +1,290 @@
+<Window x:Class="WeChatCleaner.GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WeChatCleaner.GUI"
+        mc:Ignorable="d"
+        Title="微信聊天数据清理工具" Height="750" Width="750"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题区域 -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="微信聊天数据清理工具" 
+                           Style="{StaticResource HeaderTextStyle}"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="安全、高效地清理微信聊天数据，释放磁盘空间" 
+                           Style="{StaticResource NormalTextStyle}"
+                           HorizontalAlignment="Center"
+                           Foreground="{StaticResource PrimaryBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 主要内容区域 -->
+        <ScrollViewer Grid.Row="1" Margin="0,15,0,0">
+            <StackPanel>
+                <!-- 微信数据路径 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="微信数据路径" Style="{StaticResource LabelTextStyle}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtWeChatPath" 
+                                     Grid.Column="0"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Height="40"
+                                     Margin="0"/>
+                            <Button x:Name="btnSelectPath" 
+                                    Grid.Column="1" 
+                                    Content="浏览" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="80" 
+                                    Height="40" 
+                                    Margin="10,0,0,0" 
+                                    Click="btnSelectPath_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 保留天数 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="数据保留设置" Style="{StaticResource LabelTextStyle}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="保留最近" 
+                                       Style="{StaticResource NormalTextStyle}"
+                                       VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtRetentionDays" 
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Width="80"
+                                     Height="40"
+                                     Margin="10,0"
+                                     Text="30"/>
+                            <TextBlock Text="天的数据" 
+                                       Style="{StaticResource NormalTextStyle}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="提示：建议保留30天以上的数据以备查看" 
+                                   Style="{StaticResource NormalTextStyle}"
+                                   FontStyle="Italic"
+                                   Foreground="{StaticResource WarningBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 自动清理设置 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <CheckBox x:Name="chkAutoCleanup" 
+                                  Content="启用自动清理" 
+                                  Style="{StaticResource ModernCheckBoxStyle}"
+                                  FontWeight="SemiBold"
+                                  Margin="0,0,0,15"/>
+                        <StackPanel Orientation="Horizontal" 
+                                    IsEnabled="{Binding IsChecked, ElementName=chkAutoCleanup}"
+                                    Margin="20,0,0,0">
+                            <TextBlock Text="每天" 
+                                       Style="{StaticResource NormalTextStyle}"
+                                       VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtCleanupTime" 
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Width="100"
+                                     Height="40"
+                                     Margin="10,0"
+                                     Text="02:00"/>
+                            <TextBlock Text="执行清理" 
+                                       Style="{StaticResource NormalTextStyle}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 系统清理设置 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <CheckBox x:Name="chkSystemCleanup" 
+                                  Content="启用系统垃圾清理" 
+                                  Style="{StaticResource ModernCheckBoxStyle}"
+                                  FontWeight="SemiBold"
+                                  Margin="0,0,0,15"/>
+                        <StackPanel Orientation="Vertical" 
+                                    IsEnabled="{Binding IsChecked, ElementName=chkSystemCleanup}"
+                                    Margin="20,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox x:Name="chkCleanTempFiles" 
+                                          Content="临时文件" 
+                                          Style="{StaticResource ModernCheckBoxStyle}"
+                                          Margin="0,0,20,0"/>
+                                <CheckBox x:Name="chkCleanLogFiles" 
+                                          Content="日志文件" 
+                                          Style="{StaticResource ModernCheckBoxStyle}"
+                                          Margin="0,0,20,0"/>
+                                <CheckBox x:Name="chkCleanBrowserCache" 
+                                          Content="浏览器缓存" 
+                                          Style="{StaticResource ModernCheckBoxStyle}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Windows服务管理 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Windows服务管理" Style="{StaticResource LabelTextStyle}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button x:Name="btnInstallService" 
+                                    Content="安装服务" 
+                                    Style="{StaticResource ModernButtonStyle}"
+                                    Width="100" 
+                                    Height="40"
+                                    Click="btnInstallService_Click"/>
+                            <Button x:Name="btnUninstallService" 
+                                    Content="卸载服务" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="100" 
+                                    Height="40" 
+                                    Margin="10,0,0,0"
+                                    Click="btnUninstallService_Click"/>
+                            <Button x:Name="btnStartService" 
+                                    Content="启动服务" 
+                                    Style="{StaticResource ModernButtonStyle}"
+                                    Width="100" 
+                                    Height="40" 
+                                    Margin="10,0,0,0"
+                                    Click="btnStartService_Click"/>
+                            <Button x:Name="btnStopService" 
+                                    Content="停止服务" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="100" 
+                                    Height="40" 
+                                    Margin="10,0,0,0"
+                                    Click="btnStopService_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 高级功能 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="高级功能" Style="{StaticResource LabelTextStyle}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button x:Name="btnUninstallTool" 
+                                    Content="卸载并删除工具" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="150" 
+                                    Height="40"
+                                    Click="btnUninstallTool_Click"/>
+                            <Button x:Name="btnViewConfig" 
+                                    Content="查看配置" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="100" 
+                                    Height="40" 
+                                    Margin="10,0,0,0"
+                                    Click="btnViewConfig_Click"/>
+                            <Button x:Name="btnEditConfig" 
+                                    Content="编辑配置" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="100" 
+                                    Height="40" 
+                                    Margin="10,0,0,0"
+                                    Click="btnEditConfig_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 操作按钮 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button x:Name="btnStartCleanup" 
+                                    Content="开始清理" 
+                                    Style="{StaticResource ModernButtonStyle}"
+                                    Width="120" 
+                                    Height="45"/>
+                            <Button x:Name="btnCancel" 
+                                    Content="取消" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="120" 
+                                    Height="45" 
+                                    Margin="15,0,0,0" 
+                                    IsEnabled="False" 
+                                    Click="btnCancel_Click"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal" 
+                                    HorizontalAlignment="Center" 
+                                    Margin="0,15,0,0">
+                            <Button x:Name="btnRunAsCli" 
+                                    Content="CLI模式" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="120" 
+                                    Height="40" 
+                                    Click="btnRunAsCli_Click"/>
+                            <TextBlock Text="或在命令行中使用 --help 查看帮助" 
+                                       Style="{StaticResource NormalTextStyle}"
+                                       VerticalAlignment="Center" 
+                                       Margin="15,0,0,0" 
+                                       FontStyle="Italic"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 进度和状态 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="清理进度" Style="{StaticResource LabelTextStyle}"/>
+                        <ProgressBar x:Name="progressBar" 
+                                     Style="{StaticResource ModernProgressBarStyle}"
+                                     Height="25" 
+                                     Value="0" 
+                                     Margin="0,0,0,10"/>
+                        <TextBlock x:Name="txtStatus" 
+                                   Text="准备就绪" 
+                                   Style="{StaticResource NormalTextStyle}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 结果显示区域 -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="清理结果" Style="{StaticResource LabelTextStyle}"/>
+                        <Border BorderBrush="{StaticResource BorderBrush}" 
+                                BorderThickness="1" 
+                                CornerRadius="{StaticResource ControlCornerRadius}"
+                                Padding="10"
+                                Height="150">
+                            <ScrollViewer>
+                                <TextBlock x:Name="txtResult" 
+                                           Style="{StaticResource NormalTextStyle}"
+                                           TextWrapping="Wrap"/>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 底部信息 -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource WarningBrush}"
+                CornerRadius="{StaticResource ControlCornerRadius}"
+                Margin="0,15,0,0"
+                Padding="15">
+            <TextBlock Text="注意: 清理操作不可逆，请确保重要数据已备份。" 
+                       Foreground="White" 
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>

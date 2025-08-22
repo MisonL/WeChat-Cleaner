@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:UI="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="微信聊天数据清理工具" Manufacturer="开发者" Version="1.0.0" UpgradeCode="465a9853-8f71-4eaa-8b1f-12a286710a9f">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="MainFeature" Title="微信聊天数据清理工具" Level="1">
+      <ComponentGroupRef Id="AppComponents" />
+    </Feature>
+
+    <UI.WixUI Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="!(bind.Property.Manufacturer)\!(bind.Property.ProductName)" />
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="AppComponents" Directory="INSTALLFOLDER">
+      <Component>
+        <File Source="AppFiles\WeChatCleaner.App.exe" KeyPath="yes">
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="微信聊天数据清理工具" Advertise="yes" />
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="微信聊天数据清理工具" Advertise="yes" />
+        </File>
+      </Component>
+      
+      <!-- 其他文件 -->
+      <Component>
+        <File Source="AppFiles\cleaner_config.json" KeyPath="yes" />
+      </Component>
+      
+      <Component>
+        <File Source="AppFiles\logs\wechat-cleaner.log" KeyPath="yes" />
+      </Component>
+      
+      <!-- 这里会包含所有其他文件 -->
+      <!-- 由于 WiX 的限制，我们需要在构建时动态生成组件 -->
+    </ComponentGroup>
+  </Fragment>
+</Wix>

@@ -1,0 +1,88 @@
+name: Build Windows Packages
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  release:
+    types: [ created ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 9.0.x
+        
+    - name: Restore dependencies
+      run: dotnet restore
+      
+    - name: Build
+      run: dotnet build --no-restore
+      
+    - name: Run tests
+      run: dotnet test --no-build --verbosity normal
+      
+    - name: Publish Windows CLI
+      run: |
+        dotnet publish src/WeChatCleaner.App/WeChatCleaner.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=true -o output/cli
+        
+    - name: Publish Windows GUI
+      run: |
+        dotnet publish src/WeChatCleaner.GUI/WeChatCleaner.GUI.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=true -o output/gui
+        
+    - name: Publish Windows Service
+      run: |
+        dotnet publish src/WeChatCleaner.ServiceHost/WeChatCleaner.ServiceHost.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=true -o output/service
+        
+    - name: Create ZIP packages
+      run: |
+        Compress-Archive -Path "output/cli/*" -DestinationPath "WeChatCleaner-CLI-${{ github.ref_name }}.zip"
+        Compress-Archive -Path "output/gui/*" -DestinationPath "WeChatCleaner-GUI-${{ github.ref_name }}.zip"
+        Compress-Archive -Path "output/service/*" -DestinationPath "WeChatCleaner-Service-${{ github.ref_name }}.zip"
+        
+    - name: Upload CLI artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: WeChatCleaner-CLI
+        path: WeChatCleaner-CLI-${{ github.ref_name }}.zip
+        
+    - name: Upload GUI artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: WeChatCleaner-GUI
+        path: WeChatCleaner-GUI-${{ github.ref_name }}.zip
+        
+    - name: Upload Service artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: WeChatCleaner-Service
+        path: WeChatCleaner-Service-${{ github.ref_name }}.zip
+        
+    # 创建MSI安装包（如果需要）
+    - name: Install WiX Toolset
+      run: |
+        dotnet tool install --global dotnet-wix
+        dotnet wix --version
+        
+    - name: Build MSI
+      if: github.event_name == 'release'
+      run: |
+        dotnet wix build installer/WeChatCleaner.Installer.wixproj -o "WeChatCleaner-${{ github.ref_name }}.msi"
+        
+    - name: Upload MSI to release
+      if: github.event_name == 'release'
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ github.event.release.upload_url }}
+        asset_path: "WeChatCleaner-${{ github.ref_name }}.msi"
+        asset_name: "WeChatCleaner-${{ github.ref_name }}.msi"
+        asset_content_type: application/octet-stream

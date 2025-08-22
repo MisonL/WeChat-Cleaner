@@ -1,0 +1,27 @@
+{
+  "WeChatDataPath": "C:\\\\Users\\\\%USERNAME%\\\\Documents\\\\WeChat Files",
+  "RetentionDays": 30,
+  "MaxConcurrentFiles": 5,
+  "AutoCleanupEnabled": true,
+  "CleanupTime": "02:00:00",
+  "SystemCleanupEnabled": true,
+  "MaxLogSizeInMB": 100,
+  "ExcludedAccountIds": [],
+  "IncludedAccountIds": [],
+  "ExcludedChatRoomIds": [],
+  "IncludedChatRoomIds": [],
+  "SystemCleanupOptions": {
+    "CleanPatchBackup": true,
+    "CleanTempFiles": true,
+    "CleanLogFiles": true,
+    "CleanSystemJunk": true,
+    "CleanUserTemp": true,
+    "CleanRecycleBin": false,
+    "CleanBrowserCache": true,
+    "CleanRecentFiles": true
+  },
+  "McpServer": {
+    "Enabled": true,
+    "Port": 33287
+  }
+}

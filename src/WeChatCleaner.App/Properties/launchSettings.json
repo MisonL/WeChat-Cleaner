@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "WeChatCleaner.App": {
+      "commandName": "Project",
+      "commandLineArgs": "clean --days 7"
+    }
+  }
+}
